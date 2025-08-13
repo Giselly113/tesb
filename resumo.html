@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GARIMPATUDO - Produto</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  header {
+    background: #ffffff;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #0044cc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: contain;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  /* Container principal do produto */
+  .container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: relative;
+  }
+
+  .produto-img {
+    width: 100%;
+    height: 180px;
+    object-fit: contain;
+    border-radius: 12px;
+  }
+
+  .logo-loja {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    border: 2px solid #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  .produto-info {
+    display: flex;
+    flex-direction: column; /* empilha verticalmente */
+    align-items: center;    /* centraliza horizontalmente */
+    gap: 5px;               /* espaço entre nome e preço */
+  }
+
+  .titulo-produto {
+    font-size: 18px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  .preco-box {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 15px 0 5px;
+    color: #c70909;
+    align-self: flex-start; /* alinha à esquerda dentro do container flex */
+}
+
+  .cupom-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+    gap: 10px;
+  }
+
+  .btn-copiar {
+    background: #b90606;
+    color: #fff;
+    padding: 6px 10px;       /* altura e espaçamento interno */
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    font-size: 13px;
+    width: 120px;            /* largura fixa do botão */
+    text-align: center;
+}
+
+ .btn-pegar {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 30px;        /* espaçamento reduzido */
+    padding: 10px;           /* padding menor */
+    font-weight: bold;
+    font-size: 14px;         /* fonte menor */
+    border-radius: 6px;      /* borda menor */
+    background: linear-gradient(135deg,#083f7d,#101e9b);
+    color: #fff;
+    text-decoration: none;
+}
+
+  footer {
+    background: #fff;
+    color: #0044cc;
+    text-align: center;
+    padding: 15px 0;
+    font-size: 14px;
+    border-top: 1px solid #ccc;
+    margin-top: auto;
+    cursor: pointer;
+  }
+
+  /* Modal administrativo */
+  .modal {
+    display: none;
+    position: fixed;
+    z-index: 10000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    justify-content: center;
+    align-items: center;
+  }
+
+  .modal-content {
+    background: #fff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+  }
+
+  .modal-content input {
+    width: 80%;
+    padding: 8px;
+    margin: 10px 0;
+    font-size: 16px;
+  }
+
+  .modal-content button {
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: #0044cc;
+    color: #fff;
+    font-weight: bold;
+  }
+
+  /* Grade de produtos menor */
+  .grid-promocoes {
+    display: grid;
+    grid-template-columns: repeat(3, 220px);
+    gap: 15px;
+    padding: 20px;
+    max-width: 700px;
+    margin: 30px auto;
+    justify-content: center;
+  }
+
+  .promocao {
+    background: #fff;
+    border: 2px solid #0044cc;
+    border-radius: 12px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    height: 300px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .promocao .produto-img {
+    height: 140px;
+    margin-bottom: 8px;
+  }
+
+  .promocao .produto-info .titulo-produto { font-size: 14px; }
+  .promocao .produto-info .preco-box { font-size: 13px; }
+
+  .promocao .btn-ver {
+    width: 80%;
+    margin-top: auto;
+    padding: 6px 10px;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    color: #fff;
+    border-radius: 100px;
+    font-weight: bold;
+    background: linear-gradient(to right, #083f7d, #101e9b);
+  }
+
+  @media (max-width: 1024px) {
+    .grid-promocoes { grid-template-columns: repeat(2, 220px); }
+  }
+
+  @media (max-width: 700px) {
+    .grid-promocoes { grid-template-columns: 1fr; max-width: 90%; }
+    .promocao { height: auto; }
+    .produto-img { height: 120px; }
+    .titulo-produto { font-size: 16px; }
+    .preco-box { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="logo">
+    GARIMPATUDO
+  </a>
+</header>
+
+<div class="container" id="produtoContainer">
+  <img class="produto-img" id="produtoImagem" src="" alt="Produto">
+  <img class="logo-loja" id="logoLoja" src="" alt="Logo Loja">
+  <div class="produto-info">
+    <div class="titulo-produto" id="produtoNome">Nome Produto</div>
+    <div class="preco-box" id="produtoPreco">POR: R$ 0,00</div>
+  </div>
+  <div class="cupom-container">
+    <span id="cupom">SEM_CUPOM</span>
+    <button class="btn-copiar" id="btnCopiarCupom">Copiar Cupom</button>
+  </div>
+  <a class="btn-pegar" id="btnPegar" href="#" target="_blank">Pegar Promoção</a>
+</div>
+
+ <footer class="rodape" onclick="abrirModal()">
+    <span id="textoRodape">© 2025 Garimpatudo - Todos os direitos reservados</span>
+  </footer>
+  <div id="modalSenha" class="modal" onclick="fecharModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <h2>Área Administrativa</h2>
+      <p>Digite a senha para acessar:</p>
+      <input type="password" id="senhaAdmin" placeholder="Senha" />
+      <button onclick="verificarSenha()">Entrar</button>
+      <button onclick="fecharModal()">Cancelar</button>
+      <p id="erroSenha" style="color: red; display: none;">Senha incorreta!</p>
+    </div>
+  </div>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBKBfq3LVRX9CWchlx4Xl-1k03NxEjXhMU",
+  authDomain: "garimpatudo-c1d44.firebaseapp.com",
+  databaseURL: "https://garimpatudo-c1d44-default-rtdb.firebaseio.com",
+  projectId: "garimpatudo-c1d44",
+  storageBucket: "garimpatudo-c1d44.firebasestorage.app",
+  messagingSenderId: "1095541536253",
+  appId: "1:1095541536253:web:3ca5da84d0fff9fc9c1594",
+  measurementId: "G-NCMPX8LH01"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const params = new URLSearchParams(window.location.search);
+const produtoId = params.get("id");
+
+async function carregarProduto() {
+  if(!produtoId) { alert("Produto não encontrado."); return; }
+  const docRef = doc(db, "produtos", produtoId);
+  const docSnap = await getDoc(docRef);
+
+  if(docSnap.exists()) {
+    const dados = docSnap.data();
+    document.getElementById("produtoImagem").src = dados.imagem;
+    document.getElementById("produtoNome").textContent = dados.nome;
+    document.getElementById("produtoPreco").textContent = "POR: R$ " + dados.preco;
+    document.getElementById("cupom").textContent = dados.cupom || "SEM_CUPOM";
+    document.getElementById("logoLoja").src = dados.logoLoja;
+    document.getElementById("btnPegar").href = dados.link;
+  } else {
+    alert("Produto não encontrado.");
+  }
+}
+
+carregarProduto();
+
+
+document.getElementById("btnCopiarCupom").addEventListener("click", () => {
+  const cupom = document.getElementById("cupom").textContent;
+  navigator.clipboard.writeText(cupom).then(() => {
+    alert("Cupom copiado: " + cupom);
+  }).catch(err => {
+    console.error("Erro ao copiar o cupom: ", err);
+  });
+});
+
+  </script>
+
+  <script>
+    function abrirModal() {
+      document.getElementById("modalSenha").style.display = "flex";
+    }
+
+    function fecharModal() {
+      document.getElementById("modalSenha").style.display = "none";
+      document.getElementById("erroSenha").style.display = "none";
+      document.getElementById("senhaAdmin").value = "";
+    }
+
+    function verificarSenha() {
+      let senha = document.getElementById("senhaAdmin").value;
+      if (senha === "GP121") {
+        document.getElementById("textoRodape").innerHTML =
+          `<a href="produtos.html" target="_blank" style="color: white; text-decoration: none;">GARIMPATUDO - Todos os direitos reservados.</a>`;
+        fecharModal();
+      } else {
+        document.getElementById("erroSenha").style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
